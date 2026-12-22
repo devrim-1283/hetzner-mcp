@@ -84,6 +84,8 @@ const ONE_TIME_SECRET_KEYS: ReadonlySet<string> = new Set([
   'root_password',
   'password',
   'rescue_password',
+  // `POST /inference_tokens` returns the token's `key` once and never again.
+  'key',
 ]);
 
 /**

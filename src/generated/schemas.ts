@@ -119,6 +119,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -129,6 +130,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -306,6 +309,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -316,6 +320,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -433,6 +439,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -443,6 +450,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -494,6 +503,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -504,6 +514,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -573,6 +585,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -583,6 +596,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -829,6 +844,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -839,6 +855,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1141,6 +1159,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1151,6 +1170,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1191,6 +1212,14 @@ export const SCHEMAS: Record<string, OperationSchema> = {
         },
       },
       {
+        name: 'ip',
+        in: 'query',
+        description: 'Filter results by IP address.',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
         name: 'sort',
         in: 'query',
         description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
@@ -1217,6 +1246,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1227,6 +1257,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1267,7 +1299,9 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
         name: {
-          description: 'Name of the Resource. Must be unique per Project.',
+          description: 'Name of the Resource. Must be unique per Project. A name will be generated if none is given.',
+          minLength: 1,
+          maxLength: 255,
           type: 'string',
         },
         labels: {
@@ -1324,6 +1358,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
         name: {
+          minLength: 1,
+          maxLength: 255,
           description: 'Name of the Resource. Must be unique per Project.',
           type: 'string',
         },
@@ -1419,6 +1455,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1429,6 +1466,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1510,6 +1549,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'FloatingIPActionsChangeDNSPtrRequest',
       type: 'object',
       properties: {
         ip: {
@@ -1521,7 +1561,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
       },
-      required: ['ip'],
+      required: ['ip', 'dns_ptr'],
     },
   },
   change_floating_ip_protection: {
@@ -1541,6 +1581,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'FloatingIPActionsChangeProtectionRequest',
       description: 'Protection configuration for the Resource.',
       type: 'object',
       properties: {
@@ -1635,6 +1676,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1645,6 +1687,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1769,6 +1813,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1779,6 +1824,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -1920,6 +1967,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -1930,6 +1978,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -2056,6 +2106,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -2066,6 +2117,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -2123,6 +2176,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -2133,6 +2187,20 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+      {
+        name: 'sort',
+        in: 'query',
+        description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['id', 'id:asc', 'id:desc', 'name', 'name:asc', 'name:desc'],
+          },
         },
       },
     ],
@@ -2157,6 +2225,37 @@ export const SCHEMAS: Record<string, OperationSchema> = {
   list_load_balancer_types: {
     params: [
       {
+        name: 'sort',
+        in: 'query',
+        description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: [
+              'id',
+              'id:asc',
+              'id:desc',
+              'name',
+              'name:asc',
+              'name:desc',
+              'max_connections',
+              'max_connections:asc',
+              'max_connections:desc',
+              'max_services',
+              'max_services:asc',
+              'max_services:desc',
+              'max_targets',
+              'max_targets:asc',
+              'max_targets:desc',
+              'max_assigned_certificates',
+              'max_assigned_certificates:asc',
+              'max_assigned_certificates:desc',
+            ],
+          },
+        },
+      },
+      {
         name: 'name',
         in: 'query',
         description: 'Filter resources by their name. The response will only contain the resources matching exactly the specified name.',
@@ -2172,6 +2271,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -2182,6 +2282,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -2251,6 +2353,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -2261,6 +2364,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -2379,7 +2484,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
                                 maxLength: 256,
                               },
                               status_codes: {
-                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones.',
+                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones. May not contain both ? and , or two in a row.',
                                 type: 'array',
                                 items: {
                                   type: 'string',
@@ -2501,7 +2606,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
                                 maxLength: 256,
                               },
                               status_codes: {
-                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones.',
+                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones. May not contain both ? and , or two in a row.',
                                 type: 'array',
                                 items: {
                                   type: 'string',
@@ -2663,7 +2768,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
                                 maxLength: 256,
                               },
                               status_codes: {
-                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones.',
+                                description: 'List of returned HTTP status codes in order to pass the health check. Supports the wildcards ? for exactly one character and for multiple ones. May not contain both ? and , or two in a row.',
                                 type: 'array',
                                 items: {
                                   type: 'string',
@@ -2851,6 +2956,25 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           description: 'Enable or disable the public interface of the Load Balancer.',
           type: 'boolean',
         },
+        public_net: {
+          title: 'LoadBalancerCreatePublicNet',
+          description: 'Public network options of the Load Balancer. Only allowed if the public interface is enabled.',
+          type: 'object',
+          properties: {
+            ipv4: {
+              type: ['integer', 'null'],
+              format: 'int64',
+              minimum: 1,
+              maximum: 9007199254740991,
+            },
+            ipv6: {
+              type: ['integer', 'null'],
+              format: 'int64',
+              minimum: 1,
+              maximum: 9007199254740991,
+            },
+          },
+        },
         network: {
           description: 'ID of the network the Load Balancer should be attached to on creation.',
           type: 'integer',
@@ -3002,6 +3126,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -3012,6 +3137,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -3396,6 +3523,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'ChangeLoadbalancerDnsPtrRequest',
       type: 'object',
       properties: {
         ip: {
@@ -3407,7 +3535,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
       },
-      required: ['ip'],
+      required: ['ip', 'dns_ptr'],
     },
   },
   change_load_balancer_protection: {
@@ -3570,7 +3698,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
-      title: 'LoadBalancerTarget',
+      title: 'RemoveTargetRequest',
       description: 'Configuration of a Load Balancer target.',
       type: 'object',
       properties: {
@@ -3750,7 +3878,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'object',
           properties: {
             health_check: {
-              title: 'LoadBalancerServiceHealthCheck',
+              title: 'UpdateLoadBalancerServiceHealthCheck',
               description: 'Service health check.',
               type: 'object',
               properties: {
@@ -3994,6 +4122,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4004,6 +4133,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4055,6 +4186,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4065,6 +4197,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4134,6 +4268,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4144,6 +4279,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4360,6 +4497,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4370,6 +4508,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4593,6 +4733,108 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       required: ['ip_range'],
     },
   },
+  list_network_members: {
+    params: [
+      {
+        name: 'id',
+        in: 'path',
+        required: true,
+        description: 'ID of the Network.',
+        schema: {
+          description: 'ID of the Network.',
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9007199254740991,
+        },
+      },
+      {
+        name: 'type',
+        in: 'query',
+        description: 'Filter members by type. May be used multiple times. The response will only contain members matching the specified types.',
+        schema: {
+          type: 'array',
+          items: {
+            description: 'Type of the resource attached to the Network.',
+            type: 'string',
+            enum: ['server', 'load_balancer'],
+          },
+        },
+      },
+      {
+        name: 'subnet',
+        in: 'query',
+        description: 'Filter members by the subnet they are attached to. May be used multiple times. The response will only contain members attached to the subnets with the specified IP ranges. Uses CIDR notation.',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+          },
+        },
+      },
+      {
+        name: 'status',
+        in: 'query',
+        description: 'Filter members by status. May be used multiple times. The response will only contain members matching the specified statuses.',
+        schema: {
+          type: 'array',
+          items: {
+            description: 'Status of the resource within the Network.',
+            type: 'string',
+            enum: ['ok', 'attaching', 'detaching', 'updating', 'error'],
+          },
+        },
+      },
+      {
+        name: 'sort',
+        in: 'query',
+        description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: [
+              'id',
+              'id:asc',
+              'id:desc',
+              'type',
+              'type:asc',
+              'type:desc',
+              'status',
+              'status:asc',
+              'status:desc',
+              'ip',
+              'ip:asc',
+              'ip:desc',
+            ],
+          },
+        },
+      },
+      {
+        name: 'page',
+        in: 'query',
+        description: 'Page number to return. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 1,
+          minimum: 1,
+        },
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        description: 'Maximum number of entries returned per page. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+    ],
+  },
   list_networks_actions: {
     params: [
       {
@@ -4659,6 +4901,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4669,6 +4912,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4751,6 +4996,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4761,6 +5007,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -4892,6 +5140,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -4902,6 +5151,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
       {
@@ -4931,6 +5182,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       type: 'object',
       properties: {
         name: {
+          minLength: 1,
+          maxLength: 255,
           description: 'Name of the Resource. Must be unique per Project.',
           type: 'string',
         },
@@ -4965,7 +5218,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
         assignee_type: {
           description: 'Type of resource to assign the Primary IP to. Omitted if the Primary IP should not get assigned.',
           type: 'string',
-          enum: ['server'],
+          enum: ['server', 'unassigned'],
         },
         assignee_id: {
           description: 'ID of resource to assign the Primary IP to. Omitted if the Primary IP should not get assigned.',
@@ -5020,6 +5273,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       type: 'object',
       properties: {
         name: {
+          minLength: 1,
+          maxLength: 255,
           description: 'Name of the Resource. Must be unique per Project.',
           type: 'string',
         },
@@ -5120,6 +5375,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -5130,6 +5386,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -5216,6 +5474,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'PrimaryIPActionsChangeDNSPtrRequest',
       type: 'object',
       properties: {
         ip: {
@@ -5227,7 +5486,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
       },
-      required: ['ip'],
+      required: ['ip', 'dns_ptr'],
     },
   },
   change_primary_ip_protection: {
@@ -5247,6 +5506,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'PrimaryIPActionsChangeProtectionRequest',
       description: 'Protection configuration for the Resource.',
       type: 'object',
       properties: {
@@ -5341,6 +5601,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -5351,6 +5612,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -5390,6 +5653,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -5400,6 +5664,20 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+      {
+        name: 'sort',
+        in: 'query',
+        description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['id', 'id:asc', 'id:desc', 'name', 'name:asc', 'name:desc'],
+          },
         },
       },
     ],
@@ -5492,6 +5770,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -5502,6 +5781,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -5750,6 +6031,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -5760,6 +6042,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -5946,6 +6230,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       },
     ],
     body: {
+      title: 'ServerChangeDnsPtrRequest',
       type: 'object',
       properties: {
         ip: {
@@ -5957,7 +6242,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: ['string', 'null'],
         },
       },
-      required: ['ip'],
+      required: ['ip', 'dns_ptr'],
     },
   },
   change_server_protection: {
@@ -6484,6 +6769,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -6494,6 +6780,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -6561,6 +6849,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -6571,6 +6860,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -6726,6 +7017,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -6736,6 +7028,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -6773,9 +7067,28 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'string',
         },
         server: {
-          description: 'Server to which to attach the Volume once it\'s created (Volume will be created in the same Location as the server).',
+          deprecated: true,
+          description: 'This field is deprecated, use the assignee field with server as the type instead. Server to which to attach the Volume once it\'s created (Volume will be created in the same Location as the server).',
           type: 'integer',
           format: 'int64',
+        },
+        assignee: {
+          description: 'Resource to which to attach the Volume once it\'s created (Volume will be created in the same Location as the resource).',
+          type: 'object',
+          properties: {
+            id: {
+              description: 'ID of the Resource.',
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9007199254740991,
+            },
+            type: {
+              description: 'Type of the Resource.',
+              type: 'string',
+            },
+          },
+          required: ['id', 'type'],
         },
       },
       required: ['size', 'name'],
@@ -6913,6 +7226,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -6923,6 +7237,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -6978,16 +7294,35 @@ export const SCHEMAS: Record<string, OperationSchema> = {
       type: 'object',
       properties: {
         server: {
-          description: 'ID of the Server the Volume will be attached to.',
+          deprecated: true,
+          description: 'This field is deprecated, use the assignee field with server as the type instead. ID of the Server the Volume will be attached to.',
           type: 'integer',
           format: 'int64',
+        },
+        assignee: {
+          description: 'Resource the Volume will be attached to.',
+          type: 'object',
+          properties: {
+            id: {
+              description: 'ID of the Resource.',
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9007199254740991,
+            },
+            type: {
+              description: 'Type of the Resource.',
+              type: 'string',
+            },
+          },
+          required: ['id', 'type'],
         },
         automount: {
           description: 'Auto-mount the Volume after attaching it.',
           type: 'boolean',
         },
       },
-      required: ['server'],
+      required: ['assignee'],
     },
   },
   change_volume_protection: {
@@ -7126,6 +7461,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -7136,6 +7472,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -7215,6 +7553,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -7225,6 +7564,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -7482,6 +7823,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -7492,6 +7834,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -7739,6 +8083,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -7749,6 +8094,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -8518,6 +8865,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -8528,6 +8876,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -8545,6 +8895,254 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           format: 'int64',
           minimum: 1,
           maximum: 9007199254740991,
+        },
+      },
+    ],
+  },
+  list_inference_models: {
+    params: [
+      {
+        name: 'name',
+        in: 'query',
+        description: 'Filter resources by their name. The response will only contain the resources matching exactly the specified name.',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
+        name: 'page',
+        in: 'query',
+        description: 'Page number to return. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 1,
+          minimum: 1,
+        },
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        description: 'Maximum number of entries returned per page. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+    ],
+  },
+  list_inference_token_types: {
+    params: [
+      {
+        name: 'name',
+        in: 'query',
+        description: 'Filter resources by their name. The response will only contain the resources matching exactly the specified name.',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
+        name: 'page',
+        in: 'query',
+        description: 'Page number to return. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 1,
+          minimum: 1,
+        },
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        description: 'Maximum number of entries returned per page. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+    ],
+  },
+  list_inference_tokens: {
+    params: [
+      {
+        name: 'name',
+        in: 'query',
+        description: 'Filter resources by their name. The response will only contain the resources matching exactly the specified name.',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
+        name: 'label_selector',
+        in: 'query',
+        description: 'Filter resources by labels. The response will only contain resources matching the label selector. For more information, see "Label Selector".',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
+        name: 'inference_token_type',
+        in: 'query',
+        description: 'Filter by the ID or name of an Inference Token Type. The response will only contain Inference Tokens of that type.',
+        schema: {
+          type: 'string',
+        },
+      },
+      {
+        name: 'sort',
+        in: 'query',
+        description: 'Sort resources by field and direction. May be used multiple times. For more information, see "Sorting".',
+        schema: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: [
+              'id',
+              'id:asc',
+              'id:desc',
+              'name',
+              'name:asc',
+              'name:desc',
+              'created',
+              'created:asc',
+              'created:desc',
+            ],
+          },
+        },
+      },
+      {
+        name: 'page',
+        in: 'query',
+        description: 'Page number to return. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 1,
+          minimum: 1,
+        },
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        description: 'Maximum number of entries returned per page. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 25,
+          minimum: 1,
+          maximum: 50,
+        },
+      },
+    ],
+  },
+  create_inference_token: {
+    body: {
+      title: 'InferenceTokenCreateRequest',
+      type: 'object',
+      properties: {
+        name: {
+          type: 'string',
+          minLength: 1,
+          maxLength: 192,
+          pattern: '^[a-z0-9._-]+$',
+        },
+        labels: {
+          description: 'User-defined labels (key/value pairs) for the Resource. For more information, see "Labels".',
+          type: 'object',
+          additionalProperties: {
+            type: 'string',
+          },
+        },
+        inference_token_type: {
+          description: 'ID or name of the Inference Token Type of the Inference Token. Cannot be changed after creation.',
+          type: 'string',
+        },
+        cost_cap: {
+          description: 'Monthly cost cap of the Inference Token. For an Inference Token Type of kind usagebased, a cap of 10.00 is applied if omitted.',
+          title: 'InferenceTokenCostCapRequest',
+          type: 'object',
+          properties: {
+            net: {
+              description: 'Amount without VAT.',
+              type: 'string',
+              format: 'decimal',
+              pattern: '^(0|[1-9][0-9]*)\\.[0-9]{2}$',
+            },
+          },
+          additionalProperties: false,
+          required: ['net'],
+        },
+      },
+      additionalProperties: false,
+      required: ['name', 'inference_token_type'],
+    },
+  },
+  update_inference_token: {
+    body: {
+      title: 'InferenceTokenUpdateRequest',
+      type: 'object',
+      properties: {
+        name: {
+          type: 'string',
+          minLength: 1,
+          maxLength: 192,
+          pattern: '^[a-z0-9._-]+$',
+        },
+        labels: {
+          description: 'User-defined labels (key/value pairs) for the Resource. Note that the set of Labels provided in the request will overwrite the existing one. For more information, see "Labels".',
+          type: 'object',
+          additionalProperties: {
+            type: 'string',
+          },
+        },
+        cost_cap: {
+          title: 'InferenceTokenCostCapRequest',
+          type: 'object',
+          properties: {
+            net: {
+              description: 'Amount without VAT.',
+              type: 'string',
+              format: 'decimal',
+              pattern: '^(0|[1-9][0-9]*)\\.[0-9]{2}$',
+            },
+          },
+          additionalProperties: false,
+          required: ['net'],
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  list_inference_token_models: {
+    params: [
+      {
+        name: 'page',
+        in: 'query',
+        description: 'Page number to return. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 1,
+          minimum: 1,
+        },
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        description: 'Maximum number of entries returned per page. For more information, see "Pagination".',
+        schema: {
+          type: 'integer',
+          format: 'int64',
+          default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -8567,6 +9165,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -8577,6 +9176,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -8652,6 +9253,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -8662,6 +9264,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -8862,6 +9466,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -8872,6 +9477,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],
@@ -9813,6 +10420,7 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 1,
+          minimum: 1,
         },
       },
       {
@@ -9823,6 +10431,8 @@ export const SCHEMAS: Record<string, OperationSchema> = {
           type: 'integer',
           format: 'int64',
           default: 25,
+          minimum: 1,
+          maximum: 50,
         },
       },
     ],

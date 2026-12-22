@@ -10,7 +10,7 @@ npx @donedynamics/hetzner-mcp install
 
 ## What it is
 
-Hetzner's APIs have 221 operations. Publishing 221 tools would spend the host's
+Hetzner's APIs have 232 operations. Publishing 232 tools would spend the host's
 context budget on schemas it never calls, so this server publishes **thirteen**:
 the loop an operator actually repeats, plus a searchable catalog that reaches
 everything else.
@@ -106,12 +106,12 @@ repeat what the server already knows, or be wrong.
 | `control_resource`                                                                                | Power and boot control, rescue mode, ISO and network attachment, volume attach/detach/resize, IP assignment, load balancer targets |
 | `manage_dns`                                                                                      | Zones and record sets                                                                                                              |
 | `set_labels`                                                                                      | Set labels — which is what makes `find_resources` powerful                                                                         |
-| `search_operations` → `describe_operation` → `execute_read_operation` / `execute_write_operation` | Everything else in the API, all 221 operations                                                                                     |
+| `search_operations` → `describe_operation` → `execute_read_operation` / `execute_write_operation` | Everything else in the API, all 232 operations                                                                                     |
 | `execute_destructive_operation`                                                                   | Deletes, rebuilds and overwrites — **registered only when explicitly enabled**                                                     |
 
 ### Most of this API is asynchronous
 
-144 of Hetzner's 221 operations return an **Action** rather than a result: the
+145 of Hetzner's 232 operations return an **Action** rather than a result: the
 call returns `{action: {status: "running"}}` and the work happens afterwards. So
 waiting is the default here rather than a convenience, and every response says
 in `meta.action.awaited` whether the work actually finished or the wait gave up.

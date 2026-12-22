@@ -93,6 +93,7 @@ export type OperationFamily =
   | 'isos'
   | 'pricing'
   | 'storage-boxes'
+  | 'inference'
   | 'robot-servers'
   | 'robot-ips'
   | 'robot-boot'
@@ -129,7 +130,7 @@ export interface CatalogOperation {
    * to be awaited before it means anything.
    */
   returnsAction?: boolean;
-  /** Supports `page`/`per_page`. 38 of the cloud API's 82 GETs do. */
+  /** Supports `page`/`per_page`. 39 of the cloud API's 83 GETs do. */
   paginated?: boolean;
 }
 

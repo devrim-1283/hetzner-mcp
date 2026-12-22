@@ -41,8 +41,8 @@ import type {
  * missing half looks like a capability the product does not have. Bump these
  * deliberately, in the same commit as the new spec.
  */
-const EXPECTED_CLOUD_OPERATIONS = 189;
-const EXPECTED_ACCOUNT_OPERATIONS = 32;
+const EXPECTED_CLOUD_OPERATIONS = 190;
+const EXPECTED_ACCOUNT_OPERATIONS = 42;
 
 /**
  * Cloud GETs that accept `page`/`per_page`. Pinned for the same reason as the
@@ -51,7 +51,7 @@ const EXPECTED_ACCOUNT_OPERATIONS = 32;
  * operation looking unpaginated and the tool layer would stop offering a
  * cursor. That failure is invisible in the operation count.
  */
-const EXPECTED_PAGINATED_CLOUD_GETS = 38;
+const EXPECTED_PAGINATED_CLOUD_GETS = 39;
 
 // ---------------------------------------------------------------------------
 // Spec sources
@@ -170,6 +170,8 @@ const COSTLY_ROUTES: readonly string[] = [
   'cloud POST /floating_ips',
   'cloud POST /primary_ips',
   'hetzner POST /storage_boxes',
+  // Inference Token Types carry an hourly fee; a usage-based token bills per call.
+  'hetzner POST /inference_tokens',
 
   // Snapshot storage is billed per GB of image size.
   'cloud POST /servers/{id}/actions/create_image',
@@ -259,6 +261,9 @@ const FAMILY_BY_TAG: Readonly<Partial<Record<Surface, Readonly<Record<string, Op
       'Storage Box Snapshots': 'storage-boxes',
       'Storage Box Subaccounts': 'storage-boxes',
       'Storage Box Subaccount Actions': 'storage-boxes',
+      'Inference Models': 'inference',
+      'Inference Token Types': 'inference',
+      'Inference Tokens': 'inference',
     },
     // `robot` is deferred. Its families (robot-servers, robot-ips, robot-boot,
     // robot-storage-boxes, robot-ordering) already exist in types.ts and are

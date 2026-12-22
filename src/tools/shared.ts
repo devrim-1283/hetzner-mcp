@@ -9,7 +9,7 @@
  * Three things live here, and nothing else should:
  *   - reading and validating tool arguments, including connection selection
  *   - the error boundary that turns a thrown HetznerError into a tool result
- *   - awaiting an Action, because 144 of this API's 221 operations return one
+ *   - awaiting an Action, because 145 of this API's 232 operations return one
  */
 
 import { z } from 'zod';

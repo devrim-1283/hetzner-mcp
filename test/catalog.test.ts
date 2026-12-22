@@ -42,8 +42,8 @@ import { SURFACES } from '../src/types.js';
 import type { CatalogOperation, DangerClass, OperationFamily, Surface } from '../src/types.js';
 
 /** Pinned in the generator too. Duplicated here so a bad refresh fails twice. */
-const EXPECTED_CLOUD_OPERATIONS = 189;
-const EXPECTED_ACCOUNT_OPERATIONS = 32;
+const EXPECTED_CLOUD_OPERATIONS = 190;
+const EXPECTED_ACCOUNT_OPERATIONS = 42;
 
 /**
  * The hand-maintained destructive overrides, by route. Written out again rather
@@ -77,6 +77,7 @@ const COSTLY_ROUTES: ReadonlyArray<readonly [Surface, string]> = [
   ['cloud', 'POST /load_balancers/{id}/actions/change_type'],
   ['cloud', 'POST /volumes/{id}/actions/resize'],
   ['hetzner', 'POST /storage_boxes'],
+  ['hetzner', 'POST /inference_tokens'],
   ['hetzner', 'POST /storage_boxes/{id}/actions/change_type'],
 ];
 
@@ -102,6 +103,7 @@ const FAMILIES: readonly OperationFamily[] = [
   'isos',
   'pricing',
   'storage-boxes',
+  'inference',
   'robot-servers',
   'robot-ips',
   'robot-boot',
@@ -287,7 +289,7 @@ describe('catalog rows', () => {
     }
     // The cloud API's list endpoints, per its own documentation.
     const paginated = CATALOG.filter((row) => row.surface === 'cloud' && row.paginated === true);
-    expect(paginated).toHaveLength(38);
+    expect(paginated).toHaveLength(39);
   });
 
   it('mark the asynchronous mutations that return an Action', () => {
@@ -417,13 +419,18 @@ describe('costly classification', () => {
   it('exempts the account surface, which has no pricing endpoint', () => {
     // Explicit rather than incidental. Creating and resizing a Storage Box is
     // billable, but the account API publishes no `/pricing` document, so those
-    // operations deliberately carry `costly` with no category. Inventing one
+    // operations deliberately carry `costly` with no category. Inference tokens
+    // are the same case: token types carry a price, but not in a `/pricing` category. Inventing one
     // here would be a price this codebase made up.
     const accountSpec = readSpec('hetzner-api.openapi.json');
     expect(Object.keys(accountSpec.paths).some((path) => /pricing/i.test(path))).toBe(false);
 
     const accountCostly = CATALOG.filter((row) => row.surface === 'hetzner' && row.costly === true);
-    expect(ids(accountCostly)).toEqual(['create_storage_box', 'change_storage_box_type']);
+    expect(ids(accountCostly)).toEqual([
+      'create_inference_token',
+      'create_storage_box',
+      'change_storage_box_type',
+    ]);
     for (const row of accountCostly) {
       expect(getPricingCategory(row.id), row.id).toBeUndefined();
     }
@@ -479,7 +486,10 @@ describe('lookup', () => {
         expect(row.count, `${surface}/${row.family}`).toBeGreaterThan(0);
       }
     }
-    expect(listFamilies('hetzner').map((row) => row.family)).toEqual(['storage-boxes']);
+    expect(listFamilies('hetzner').map((row) => row.family)).toEqual([
+      'storage-boxes',
+      'inference',
+    ]);
     expect(listFamilies('robot')).toEqual([]);
 
     const cloudFamilies = listFamilies('cloud').map((row) => row.family);

@@ -1,8 +1,8 @@
 /**
- * The five generic catalog tools — the door to the 221 operations that do not
+ * The five generic catalog tools — the door to the 232 operations that do not
  * get a dedicated tool of their own.
  *
- * WHY A CATALOG AND NOT 221 TOOLS
+ * WHY A CATALOG AND NOT 232 TOOLS
  * Every tool schema is tokens spent on EVERY turn, whether the tool is called or
  * not. Two hundred and twenty-one of them would cost more context than the
  * conversation they were meant to serve. Three execute doors plus a searchable
@@ -839,7 +839,7 @@ function readCursor(
  * Hetzner never returns a bare payload. A list arrives under the plural key and
  * a single read under the singular one: `{ "servers": [...], "meta": {...} }`,
  * `{ "server": {...} }`, `{ "action": {...} }`. A generic executor cannot
- * hardcode 221 key names, so the rule is stated once and holds everywhere:
+ * hardcode 232 key names, so the rule is stated once and holds everywhere:
  *
  *   - An operation the catalog marks `paginated` returns the ROW ARRAY itself.
  *   - Every other operation returns Hetzner's body VERBATIM, wrapper and all.
@@ -928,7 +928,7 @@ function renderRead(
 /**
  * A mutation's result, including whether its Action finished.
  *
- * 144 of this API's 221 operations return an Action rather than the finished
+ * 145 of this API's 232 operations return an Action rather than the finished
  * resource, so a generic executor that ignored them would leave most of the API
  * ambiguous: `{ action: { status: "running" } }` says the call was accepted and
  * says nothing about whether the work happened. Awaiting it, and reporting
