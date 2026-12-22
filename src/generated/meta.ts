@@ -8,16 +8,16 @@ export const METADATA: CatalogMeta = {
     {
       surface: 'cloud',
       version: '1.0.0',
-      sha256: '9ca6b542a057b002804b9f4f45ccfdb8b9a28c92b7e5bf5ae1b7f46b54fe0093',
-      operationCount: 189,
+      sha256: 'e0d3fd939e2594d3f68a599f9f8776eea873a9b16e591e19e58ed07c132a83e4',
+      operationCount: 190,
     },
     {
       surface: 'hetzner',
       version: '1.0.0',
-      sha256: 'f70750016d81c927ddf877e103541c90d3e3372723cdf54e6fd7b2eba4a8108a',
-      operationCount: 32,
+      sha256: '09b79a37d048c8fd95b7c9f5c2ecf1ea6a34861d446e34f45f13027c78dacf8f',
+      operationCount: 42,
     },
   ],
-  operationCount: 221,
-  generatedAt: '2026-08-14T13:57:04.957Z',
+  operationCount: 232,
+  generatedAt: '2026-12-22T08:47:39.237Z',
 };

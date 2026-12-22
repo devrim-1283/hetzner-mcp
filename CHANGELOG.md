@@ -26,8 +26,8 @@ without a shell, or the OS keychain, and are resolved lazily so an unreachable
 secret manager cannot stop the server from starting and reporting the problem.
 
 **Two API surfaces**, both generated from Hetzner's official OpenAPI
-specifications: Hetzner Cloud (189 operations, project-scoped) and the
-account-scoped Hetzner API (32 operations, Storage Boxes). The specs are
+specifications: Hetzner Cloud (190 operations, project-scoped) and the
+account-scoped Hetzner API (42 operations: Storage Boxes and Inference). The specs are
 vendored and the catalog is committed; CI regenerates and diffs it, so an
 upstream change breaks the build rather than shipping a stale tool surface.
 
@@ -36,10 +36,10 @@ listing a type, across one connection or all of them. `get_resource`,
 `get_action`, `get_metrics` and `get_pricing` read; `create_server`,
 `control_resource`, `manage_dns` and `set_labels` write; and
 `search_operations` → `describe_operation` → `execute_read_operation` /
-`execute_write_operation` reach every one of the 221 operations, which would
-otherwise have cost 221 tool schemas on every turn.
+`execute_write_operation` reach every one of the 232 operations, which would
+otherwise have cost 232 tool schemas on every turn.
 
-**Action awaiting.** 144 of the 221 operations return an Action rather than a
+**Action awaiting.** 145 of the 232 operations return an Action rather than a
 result, so waiting is the default and `meta.action.awaited` reports honestly
 when a wait gave up. A failed Action is an error, because Hetzner reports
 asynchronous failure inside the Action and a call that returned 201 and then

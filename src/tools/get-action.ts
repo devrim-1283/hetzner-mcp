@@ -1,7 +1,7 @@
 /**
  * get_action — the tool that turns "accepted" into "done".
  *
- * 144 of this API's 221 operations answer with an Action rather than a result:
+ * 145 of this API's 232 operations answer with an Action rather than a result:
  * the HTTP call returns `{action: {id, status: 'running', progress: 0}}` and the
  * work happens afterwards. Every write in this product therefore lands in one of
  * two states — finished, or accepted and still running — and without a tool that
